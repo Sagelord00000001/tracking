@@ -1,31 +1,19 @@
-// utils/routeService.js
-import axios from "axios";
-
 export async function getRoute(start, end) {
-  const apiKey = process.env.NEXT_PUBLIC_ORS_API_KEY;
-
-  const body = {
-    coordinates: [
-      [start.lng, start.lat], // [lng, lat]
-      [end.lng, end.lat],
-    ],
-  };
-
   try {
-    const response = await axios.post(
-      "https://api.openrouteservice.org/v2/directions/driving-car/geojson",
-      body,
-      {
-        headers: {
-          Authorization: apiKey,
-          "Content-Type": "application/json",
-        },
-      }
-    );
+    const response = await fetch("/api/route", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ start, end }),
+    });
 
-    return response.data; // contains geometry.coordinates
+    if (!response.ok) {
+      console.error("Failed to call /api/route");
+      return null;
+    }
+
+    return await response.json();
   } catch (error) {
-    console.error("Error fetching route:", error);
+    console.error("getRoute error:", error);
     return null;
   }
 }
