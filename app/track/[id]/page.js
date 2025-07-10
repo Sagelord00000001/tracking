@@ -1,7 +1,5 @@
-'use client';
-
-import ClientMap from "@/components/ClientMap";
+import ClientMapWrapper from "@/components/ClientMapWrapper";
 
 export default function TrackingPage() {
-  return <ClientMap />;
+  return <ClientMapWrapper />;
 }

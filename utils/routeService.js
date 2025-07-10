@@ -10,8 +10,6 @@ export async function getRoute(start, end) {
       [end.lng, end.lat],
     ],
   };
-// console.log("🧭 Route coordinates:", JSON.stringify(body, null, 2));
-// console.log("🔐 Using ORS Key:", apiKey);
 
   try {
     const response = await axios.post(
