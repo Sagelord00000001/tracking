@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Sage Tech",
-  description: "Stimulate Your Location",
+  title: "Map",
+  description: "track your route",
 };
 
 export default function RootLayout({ children }) {
