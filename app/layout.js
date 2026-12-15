@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Map",
-  description: "track your route",
+  title: "GPS Route Simulator",
+  description: "Mark locations, preview routes, and simulate live GPS tracking",
 };
 
 export default function RootLayout({ children }) {

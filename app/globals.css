@@ -122,38 +122,76 @@
   }
 }
 
-/* Fix GeoSearchControl bar visibility */
+/* Fix GeoSearchControl bar visibility and responsiveness */
 .leaflet-control-geosearch {
-  z-index: 10000 !important;
+  z-index: 1000 !important;
+}
+
+.leaflet-control-geosearch form {
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
 }
 
 .leaflet-control-geosearch input {
-  color: #000 !important;
-  background-color: white !important;
-  border: 1px solid #ccc !important;
-  padding: 6px 10px !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+  border: 0 !important;
+  padding: 8px 12px !important;
   font-size: 14px !important;
-  z-index: 10001 !important;
-  width: 250px !important;
+  z-index: 1001 !important;
+  width: min(280px, 65vw) !important;
 }
 
 .leaflet-control-geosearch .results {
   position: absolute !important;
-  z-index: 10001 !important;
+  z-index: 1001 !important;
   top: 100%;
   left: 0;
-  background-color: white;
-  border: 1px solid #ccc;
-  width: 250px;
-  max-height: 200px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  margin-top: 4px;
+  width: min(320px, 75vw);
+  max-height: 220px;
   overflow-y: auto;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
 }
 
 .leaflet-control-geosearch .results > * {
   padding: 8px 10px;
   cursor: pointer;
-  border-bottom: 1px solid #eee;
-  color: rgb(84, 35, 35);
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+  font-size: 13px;
+}
+
+.leaflet-control-geosearch .results > *:hover {
+  background-color: #f1f5f9;
+}
+
+.custom-pin-icon {
+  background: transparent !important;
+  border: none !important;
+}
+
+@keyframes gps-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.8);
+    opacity: 0.75;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+
+.gps-beacon-pulse {
+  animation: gps-pulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
